@@ -48,6 +48,17 @@ target_link_libraries(charts_hello PRIVATE
     ${_ex_controls}
     QmlTui::Charts
 )
+if(TARGET QmlTuiChartsplugin)
+    add_dependencies(charts_hello QmlTuiChartsplugin)
+endif()
+
+if(QMLTUI_CHARTS_INSTALL AND NOT EMSCRIPTEN)
+    _qmltui_charts_set_install_rpath(charts_hello "${CMAKE_INSTALL_BINDIR}")
+    install(TARGETS charts_hello
+        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+        COMPONENT examples
+    )
+endif()
 
 if(QMLTUI_CHARTS_BUILD_TESTS AND _ex_runner)
     target_link_libraries(charts_hello PRIVATE ${_ex_runner})

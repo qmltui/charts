@@ -104,13 +104,16 @@ cmake --build build --target all all_qmllint
 ctest --test-dir build -LE Demo --output-on-failure
 ```
 
-To consume an installed `QmlTui 0.6` prefix instead of `FetchContent`:
+To consume an installed `QmlTui 0.6` prefix instead of `FetchContent`, and optionally install `QmlTui.Charts` (`QmlTuiChartsConfig.cmake`):
 
 ```bash
 cmake -S . -B build-installed -DQMLTUI_USE_INSTALLED=ON -DCMAKE_PREFIX_PATH=/path/to/qmltui-prefix
 cmake --build build-installed
 ctest --test-dir build-installed -LE Demo --output-on-failure
+cmake --install build-installed --prefix /path/to/qmltui-prefix
 ```
+
+Downstream CMake projects can then consume the installed package with `find_package(QmlTuiCharts 0.6 REQUIRED)` and link `QmlTui::Charts`.
 
 ## License
 
