@@ -34,5 +34,5 @@ function main(app) {
     app.press("+");
     app.sleep(700);
 
-    app.press("q");
+    app.stopRecording();
 }

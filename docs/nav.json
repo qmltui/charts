@@ -1,0 +1,9 @@
+{
+  "title": "QmlTui.Charts",
+  "collapsed": true,
+  "items": [
+    { "text": "Overview", "link": "/" },
+    { "text": "Guides & Inspection", "link": "/guide" },
+    { "text": "API Reference", "link": "/reference" }
+  ]
+}
